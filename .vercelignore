@@ -1,0 +1,6 @@
+.DS_Store
+*.md
+scripts/
+blender/
+node_modules/
+.env*

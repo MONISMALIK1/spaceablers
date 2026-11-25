@@ -1,0 +1,476 @@
+{
+ "ok": true,
+ "valid": true,
+ "levelCount": 1,
+ "occupiedStoryCount": 1,
+ "supportLevelCount": 0,
+ "roofLevelIds": [],
+ "activeLevelId": null,
+ "levels": [
+  {
+   "levelId": "level_as37cc3c39",
+   "levelName": "Ground floor",
+   "floorIndex": 0,
+   "role": "occupied",
+   "metadataRole": null,
+   "isOccupiedStory": true,
+   "isSupportLevel": false,
+   "referenceLevelId": null,
+   "isActive": false,
+   "isEmpty": false,
+   "content": {
+    "walls": 10,
+    "zones": 7,
+    "doors": 8,
+    "windows": 6,
+    "items": 72,
+    "slabs": 1,
+    "ceilings": 7,
+    "roofs": 0,
+    "stairs": 0
+   },
+   "spaces": 7
+  }
+ ],
+ "emptyLevelIds": [],
+ "issues": [],
+ "hasIssues": false,
+ "authoredObjects": [
+  {
+   "id": "item_as043022eb",
+   "name": "Basin",
+   "category": "sink",
+   "reason": "author_scene: Basin"
+  },
+  {
+   "id": "item_as0a302c5d",
+   "name": "Basin",
+   "category": "sink",
+   "reason": "author_scene: Basin"
+  },
+  {
+   "id": "item_asfc301653",
+   "name": "Basin",
+   "category": "sink",
+   "reason": "author_scene: Basin"
+  },
+  {
+   "id": "item_as062de77a",
+   "name": "Changing bench",
+   "category": "bench",
+   "reason": "author_scene: Changing bench"
+  },
+  {
+   "id": "item_as08302937",
+   "name": "Changing bench",
+   "category": "bench",
+   "reason": "author_scene: Changing bench"
+  },
+  {
+   "id": "item_as8333296f",
+   "name": "Dumbbell rack",
+   "category": "fitness",
+   "reason": "author_scene: Dumbbell rack"
+  },
+  {
+   "id": "item_asf3294c63",
+   "name": "Executive chair",
+   "category": "chair",
+   "reason": "author_scene: Executive chair"
+  },
+  {
+   "id": "item_asf2294ad0",
+   "name": "Executive desk 1600×800",
+   "category": "desk",
+   "reason": "author_scene: Executive desk 1600×800"
+  },
+  {
+   "id": "item_asf72b9146",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asf8295442",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asf82b92d9",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asf92955d5",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asfa295768",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asfb2958fb",
+   "name": "Exercise mat",
+   "category": "rug",
+   "reason": "author_scene: Exercise mat"
+  },
+  {
+   "id": "item_asf4294df6",
+   "name": "Guest chair",
+   "category": "chair",
+   "reason": "author_scene: Guest chair"
+  },
+  {
+   "id": "item_asf5294f89",
+   "name": "Guest chair",
+   "category": "chair",
+   "reason": "author_scene: Guest chair"
+  },
+  {
+   "id": "item_as03302158",
+   "name": "Lockers",
+   "category": "locker",
+   "reason": "author_scene: Lockers"
+  },
+  {
+   "id": "item_asfb2dd629",
+   "name": "Lockers",
+   "category": "locker",
+   "reason": "author_scene: Lockers"
+  },
+  {
+   "id": "item_as87356e52",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as88356fe5",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as89357178",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as8a35730b",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as8b35749e",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as8c357631",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_as8d3577c4",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_asfc2dd7bc",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_asfd2dd94f",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_asfe2ddae2",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_asff2ddc75",
+   "name": "Lounge chair",
+   "category": "chair",
+   "reason": "author_scene: Lounge chair"
+  },
+  {
+   "id": "item_asf629511c",
+   "name": "Mirror wall",
+   "category": "screen",
+   "reason": "author_scene: Mirror wall"
+  },
+  {
+   "id": "item_asfa2dd496",
+   "name": "Planter",
+   "category": "plant",
+   "reason": "author_scene: Planter"
+  },
+  {
+   "id": "item_as033aaeb4",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_as87332fbb",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_as893332e1",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_as8b333607",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_as8d33392d",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_asf93a9ef6",
+   "name": "Power rack",
+   "category": "fitness",
+   "reason": "author_scene: Power rack"
+  },
+  {
+   "id": "item_as8f357aea",
+   "name": "Reception counter",
+   "category": "counter",
+   "reason": "author_scene: Reception counter"
+  },
+  {
+   "id": "item_asfb3014c0",
+   "name": "Shelving",
+   "category": "shelf",
+   "reason": "author_scene: Shelving"
+  },
+  {
+   "id": "item_as0530247e",
+   "name": "Shower 900×900",
+   "category": "shower",
+   "reason": "author_scene: Shower 900×900"
+  },
+  {
+   "id": "item_as06302611",
+   "name": "Shower 900×900",
+   "category": "shower",
+   "reason": "author_scene: Shower 900×900"
+  },
+  {
+   "id": "item_asf82dd170",
+   "name": "Shower 900×900",
+   "category": "shower",
+   "reason": "author_scene: Shower 900×900"
+  },
+  {
+   "id": "item_asf92dd303",
+   "name": "Shower 900×900",
+   "category": "shower",
+   "reason": "author_scene: Shower 900×900"
+  },
+  {
+   "id": "item_asf72952af",
+   "name": "Sound & mat storage",
+   "category": "cabinet",
+   "reason": "author_scene: Sound & mat storage"
+  },
+  {
+   "id": "item_as8e357957",
+   "name": "Task chair",
+   "category": "chair",
+   "reason": "author_scene: Task chair"
+  },
+  {
+   "id": "item_as3d9f8bc0",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as3e9f8d53",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as3f9f8ee6",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as409f9079",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as419f920c",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as429f939f",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as439f9532",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as449f96c5",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as4b9fa1ca",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as4c9fa35d",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asf73a9bd0",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asf83a9d63",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asfa3aa089",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asfb3aa21c",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asfc3aa3af",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asfd3aa542",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_asfe3aa6d5",
+   "name": "Treadmill / cardio unit",
+   "category": "fitness",
+   "reason": "author_scene: Treadmill / cardio unit"
+  },
+  {
+   "id": "item_as90357c7d",
+   "name": "Water station",
+   "category": "cabinet",
+   "reason": "author_scene: Water station"
+  },
+  {
+   "id": "item_as072de90d",
+   "name": "WC cubicle",
+   "category": "partition",
+   "reason": "author_scene: WC cubicle"
+  },
+  {
+   "id": "item_as073027a4",
+   "name": "WC cubicle",
+   "category": "partition",
+   "reason": "author_scene: WC cubicle"
+  },
+  {
+   "id": "item_as09302aca",
+   "name": "WC pan",
+   "category": "toilet",
+   "reason": "author_scene: WC pan"
+  },
+  {
+   "id": "item_as043ab047",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  },
+  {
+   "id": "item_as823327dc",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  },
+  {
+   "id": "item_as86332e28",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  },
+  {
+   "id": "item_as8833314e",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  },
+  {
+   "id": "item_as8a333474",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  },
+  {
+   "id": "item_as8c33379a",
+   "name": "Weight bench",
+   "category": "bench",
+   "reason": "author_scene: Weight bench"
+  }
+ ],
+ "checkpoints": [
+  "start"
+ ],
+ "activeSceneId": "aa8e9efe8705"
+}

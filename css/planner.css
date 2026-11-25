@@ -1,0 +1,93 @@
+/* Spaceablers planner page. Every rule is scoped to .tool; tokens come from site.css. */
+
+/* Layout: drafting-table tool. Brief on the left, the drawing in the middle, the spec sheet below. */
+.tool .wrap { max-width: 1320px; margin: 0 auto; display: grid; gap: 20px }
+.tool header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-bottom: 2px solid var(--ink); padding-bottom: 12px }
+.tool h1 { font: 700 clamp(28px, 4vw, 40px)/1 var(--f-display); letter-spacing: -0.02em; margin: 0 }
+.tool h1 span { color: var(--accent) }
+.tool .tag { color: var(--ink2); margin: 0; max-width: 60ch }
+.tool h2 { font: 600 13px/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink2); margin: 0 0 12px }
+.tool .app { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 900px) { .tool .app { grid-template-columns: minmax(0, 1fr) } }
+.tool .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 18px }
+.tool form { display: grid; gap: 14px }
+.tool label, .tool .lab { display: grid; gap: 4px; font-size: 13px; font-weight: 500 }
+.tool .hint { color: var(--ink2); font-weight: 400; font-size: 12px }
+.tool input, .tool select { font: 15px var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: 100%; min-width: 0 }
+.tool input:focus-visible, .tool select:focus-visible, .tool button:focus-visible, .tool .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px }
+.tool .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.tool .chips { display: flex; flex-wrap: wrap; gap: 6px }
+.tool .chip { position: relative; display: block }
+.tool .chip input { position: absolute; opacity: 0; width: 1px; height: 1px }
+.tool .chip span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; cursor: pointer; background: var(--bg) }
+.tool .chip i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.15) }
+.tool .chip input:checked + span { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 600 }
+.tool .err { color: var(--bad); font-size: 13px; margin: 0 }
+
+/* AI brief (demo): plain-language request above the form */
+.tool .ai { gap: 10px; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line) }
+.tool .ai h2 { margin: 0 } .tool .ai h2 label { display: inline; font: inherit }
+.tool .ai-tag { margin-left: 6px; padding: 2px 6px; border-radius: 3px; background: var(--accent); color: var(--accent-ink); font-size: 10px; letter-spacing: 0.06em }
+.tool textarea { font: 15px/1.45 var(--f-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: 100%; min-width: 0; resize: vertical }
+.tool textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.tool .ai-ex { display: flex; flex-wrap: wrap; gap: 6px; align-items: center }
+.tool .ai-ex button { font: 12px/1.3 var(--f-body); color: var(--ink2); background: none; border: 1px dashed var(--line); border-radius: 4px; padding: 4px 8px; cursor: pointer; text-align: left }
+.tool .ai-ex button:hover { color: var(--ink); border-color: var(--accent) }
+.tool .ai .btn { justify-self: start; color: var(--paper) } .tool .ai .btn:disabled { opacity: .6; cursor: progress }
+.tool .ai-out { font-size: 13px; padding: 10px 12px; border-radius: 4px; background: var(--bg); border-left: 3px solid var(--line) }
+.tool .ai-out.ok { border-left-color: var(--accent) } .tool .ai-out.bad { border-left-color: var(--bad); color: var(--bad) }
+.tool .ai-out ul { margin: 6px 0; padding-left: 18px; color: var(--ink2) } .tool .ai-out small { color: var(--ink2) }
+.tool .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
+@media (max-width: 640px) { .tool .stats { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.tool .stat { background: var(--paper); padding: 12px 14px; min-width: 0 }
+.tool .stat b { display: block; font: 600 22px/1.15 var(--f-display); font-variant-numeric: tabular-nums }
+.tool .stat small { color: var(--ink2); font-size: 12px }
+.tool .stat .k { font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink2) }
+.tool .pill { display: inline-block; font: 600 11px var(--f-mono); padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: middle }
+.tool .pill.ok { color: var(--ok); border: 1px solid var(--ok) } .tool .pill.warn { color: var(--warn); border: 1px solid var(--warn) }
+.tool .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px }
+.tool .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden }
+.tool button { font: 500 13px var(--f-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 6px 12px; cursor: pointer }
+.tool .seg button { border: 0; border-radius: 0 } .tool .seg button + button { border-left: 1px solid var(--line) }
+.tool .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+.tool .tools { display: flex; gap: 6px; flex-wrap: wrap }
+.tool .stage { background: var(--canvas); border-radius: 4px; overflow: hidden; position: relative }
+.tool #plan svg { display: block; width: 100%; height: auto; max-height: 76vh }
+.tool #three { aspect-ratio: 16 / 10; max-height: 76vh; width: 100%; max-width: 100% }
+.tool #three canvas { display: block; width: 100%; height: 100% }
+.tool .fallback { padding: 24px; color: var(--ink2) }
+.tool .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--ink2); margin-top: 10px }
+.tool .legend i { display: inline-block; width: 12px; height: 12px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 5px }
+/* plan drawing */
+/* lower sheets */
+.tool .sheets { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; align-items: start }
+@media (max-width: 1050px) { .tool .sheets { grid-template-columns: minmax(0, 1fr) } }
+.tool .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.tool .checks li { padding: 8px 10px 8px 12px; border-left: 3px solid var(--line); background: var(--bg); font-size: 14px; border-radius: 0 4px 4px 0 }
+.tool .checks .high { border-color: var(--bad) } .tool .checks .mid { border-color: var(--warn) } .tool .checks .low { border-color: var(--ok) }
+.tool .tablewrap { overflow-x: auto }
+.tool table { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 640px }
+.tool th { text-align: left; font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink2); border-bottom: 1px solid var(--ink); padding: 6px 8px }
+.tool td { border-bottom: 1px solid var(--line); padding: 7px 8px; vertical-align: top }
+.tool td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right }
+.tool tr.hot td { background: var(--bg) }
+.tool td .sw { display: inline-block; width: 10px; height: 10px; vertical-align: -1px; margin-right: 6px; border: 1px solid var(--line) }
+.tool .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; margin-bottom: 14px }
+.tool .swatches div { font-size: 12px; color: var(--ink2) } .tool .swatches i { display: block; height: 44px; border-radius: 3px; border: 1px solid var(--line); margin-bottom: 4px }
+.tool .notes { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px }
+.tool .srows { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 14px }
+.tool .srow { background: var(--bg); padding: 8px 10px; display: grid; gap: 1px }
+.tool .srow b { font: 600 16px/1.2 var(--f-display); font-variant-numeric: tabular-nums }
+.tool .srow small { color: var(--ink2); font-size: 12px }
+.tool .srow .k, .tool h3 { font: 500 11px var(--f-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink2) }
+.tool h3 { margin: 0 0 8px }
+.tool .steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px }
+.tool .steps li::marker { font-family: var(--f-mono); color: var(--accent) }
+.tool .fine { font-size: 13px; color: var(--ink2); max-width: 75ch } .tool .fine a { color: var(--accent) }
+.tool textarea { width: 100%; min-height: 120px; font: 12px var(--f-mono); margin-top: 8px; background: var(--bg); color: var(--ink); border: 1px solid var(--line) }
+@media (prefers-reduced-motion: reduce) { .tool * { transition: none !important } }
+
+.tool { font-size: 15px; line-height: 1.5; padding-block: 28px 64px }
+.tool .send { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; gap: 10px }
+.tool .send p { margin: 0; font-size: 13px; color: var(--ink2) }
+.tool .send .btn { justify-self: start; color: var(--paper) }

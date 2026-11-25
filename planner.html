@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Space Planner | Spaceablers by Enabler-S</title>
+  <meta name="description" content="Plan a commercial unit in Dubai in seconds: room layout, furniture, 3D view, interior spec, fit-out cost estimate, fire-exit and permit checks.">
+  <link rel="canonical" href="https://spaceablers.vercel.app/planner">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spaceablers">
+  <meta property="og:title" content="Space Planner | Spaceablers by Enabler-S">
+  <meta property="og:description" content="Room layout, 3D view, interior spec, fit-out cost and fire-exit checks for offices, shops, cafés, clinics, salons, gyms and pharmacies.">
+  <meta property="og:url" content="https://spaceablers.vercel.app/planner">
+  <meta property="og:image" content="https://spaceablers.vercel.app/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16191b">
+  <link rel="icon" href="assets/spaceablers-mark.png" type="image/png">
+  <link rel="preload" href="fonts/files/familjen-grotesk-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/files/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/planner.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#types">Property</a></li>
+          <li><a href="planner.html" aria-current="page">Space planner</a></li>
+          <li><a href="walkthrough.html">Walkthrough</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="https://enabler-s.vercel.app/">Enabler-S <span aria-hidden="true">↗</span></a></li>
+          <li><a class="btn btn-metal btn-sm" href="index.html#contact">Talk to an advisor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="tool gut" id="main">
+<div class="wrap">
+  <header>
+    <h1>Space planner</h1>
+    <p class="tag">Plan a commercial unit: office, shop, café, clinic, salon, gym or pharmacy. You get a zoned room plan, a furniture layout, a 3D view, the interior spec, an indicative fit-out cost, and fire-exit and permit checks. An Enabler-S tool.</p>
+  </header>
+
+  <div class="app">
+    <aside class="panel">
+      <form id="aiForm" class="ai" autocomplete="off">
+        <h2><label for="aiPrompt">Describe your space <span class="ai-tag">AI · demo</span></label></h2>
+        <textarea id="aiPrompt" rows="4" maxlength="800" placeholder="e.g. A café in Media City, about 2,000 sq ft, 60 seats, industrial look"></textarea>
+        <div class="ai-ex"><span class="hint">Try:</span>
+          <button type="button" data-ai-example>Office for 25 staff in Internet City, 18 × 13 m, Scandinavian</button>
+          <button type="button" data-ai-example>Luxury salon with 10 stations, 1,500 sq ft, mainland Dubai</button>
+          <button type="button" data-ai-example>3-bedroom apartment, 140 m², Arabic style</button>
+        </div>
+        <button type="submit" class="btn btn-ink btn-sm" id="aiGo">Plan it with AI</button>
+        <div id="aiOut" class="ai-out" role="status" aria-live="polite" hidden></div>
+      </form>
+      <h2>The brief</h2>
+      <form id="brief" autocomplete="off">
+        <label for="type">Space type
+          <select id="type"></select>
+        </label>
+        <div class="two">
+          <label for="w">Width (m)<input id="w" type="number" min="6" max="60" step="0.5" inputmode="decimal"></label>
+          <label for="d">Depth (m)<input id="d" type="number" min="6" max="40" step="0.5" inputmode="decimal"></label>
+        </div>
+        <label for="cap"><span id="capLabel">Staff</span>
+          <input id="cap" type="number" step="1" inputmode="numeric">
+          <span class="hint" id="capHint"></span>
+        </label>
+        <div class="lab">Interior style<div class="chips" id="styles"></div></div>
+        <label for="tier">Finish level
+          <select id="tier"><option value="standard">Standard</option><option value="premium" selected>Premium</option><option value="luxury">Luxury</option></select>
+        </label>
+        <label for="auth" id="authWrap">Permit authority
+          <select id="auth"></select>
+          <span class="hint">Who issues the fit-out permit depends on where the unit is.</span>
+        </label>
+        <p class="err" id="err" role="alert"></p>
+        <p class="hint">The entrance is on the front wall (bottom of the plan). Rooms on the back wall get the most privacy.</p>
+      </form>
+      <div class="send">
+        <p>Want this built? Send the brief to a Spaceablers advisor. We'll find units that fit it and quote the fit-out.</p>
+        <a class="btn btn-ink btn-sm" id="bSend" href="https://wa.me/971545586455" target="_blank" rel="noopener">Send this plan on WhatsApp</a>
+      </div>
+    </aside>
+
+    <main style="display:grid;gap:20px;min-width:0">
+      <div class="stats" id="stats"></div>
+      <section class="panel">
+        <div class="bar">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" id="vPlan" aria-pressed="true">2D plan</button>
+            <button type="button" id="v3d" aria-pressed="false">3D view</button>
+          </div>
+          <div class="tools" id="tools3d" hidden>
+            <button type="button" id="bReset">Reset view</button>
+            <button type="button" id="bTop">Top down</button>
+            <button type="button" id="bLow" aria-pressed="false">Low walls</button>
+          </div>
+        </div>
+        <div class="stage" id="plan"></div>
+        <div class="stage" id="three" hidden></div>
+        <div class="legend" id="legend"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sheets">
+    <section class="panel">
+      <div class="bar"><h2 style="margin:0">Room schedule</h2><button type="button" id="bCopy">Copy as CSV</button></div>
+      <div class="tablewrap"><table><thead><tr><th>Room</th><th style="text-align:right">Area</th><th>Floor</th><th>Walls</th><th>Furniture</th></tr></thead><tbody id="sched"></tbody></table></div>
+      <textarea id="csvOut" readonly hidden aria-label="Room schedule CSV"></textarea>
+    </section>
+    <div style="display:grid;gap:20px;min-width:0">
+      <section class="panel" id="safety"><h2>Fire safety &amp; approvals</h2>
+        <div class="srows" id="lifeRows"></div>
+        <h3>Approval path in Dubai</h3>
+        <ol class="steps" id="steps"></ol>
+      </section>
+      <section class="panel"><h2>Checks</h2><ul class="checks" id="checks"></ul></section>
+      <section class="panel"><h2 id="styleTitle">Materials</h2><div class="swatches" id="swatches"></div><ul class="notes" id="notes"></ul></section>
+    </div>
+  </div>
+
+  <section class="panel fine">
+    <h2>How the plan is made</h2>
+    <p>The brief becomes a room list with target areas: for example, about 4.8 m² of open floor per workstation plus aisles, kitchens at roughly 35–40% of dining area, and 12 m² consult rooms. Private and service rooms line the back wall. If they need more than 5.5 m of depth, they split into two rows with a 1.5 m corridor. The main space fills the front by the entrance. Every furniture piece is checked to sit inside its room, clear of door swings and of other furniture. Anything that does not fit is left out and counted in the checks.</p>
+    <p>Cost bands are AED per sq ft of fit-out from 2026 Dubai market guides: offices AED 220–800, retail AED 350–800, F&amp;B AED 400–1,500, apartments AED 100–600, villas AED 75–1,200. Salons, gyms, pharmacies and clinics have no published per-sq-ft range, so their bands are estimates, explained in the checks. Office density is checked against the common 8–12 m² gross per person planning range; this is not a UAE legal minimum.
+      Sources: <a href="https://westgatedubai.com/fit-out-procurement-checklist-dubai/" target="_blank" rel="noopener">Westgate Dubai</a>, <a href="https://realestateclubdubai.com/tools/fit-out-cost-calculator" target="_blank" rel="noopener">Real Estate Club Dubai</a>, <a href="https://algedra.ae/blog/set-realistic-interior-design-budget-dubai" target="_blank" rel="noopener">Algedra</a>, <a href="https://cavendishmaxwell.com/news/office-space-per-employee-what-is-happening" target="_blank" rel="noopener">Cavendish Maxwell</a>, <a href="https://westgatedubai.com/how-to-choose-the-right-office-size-in-dubai-space-planning-by-team-count/" target="_blank" rel="noopener">Westgate office sizing</a>.</p>
+    <p>Occupant load uses the floor-area factors of IBC 2021 Table 1004.5, for example 13.9 m² per person for offices, 5.6 m² for shop floors, 1.4 m² for dining and 4.6 m² for gym floors. Exits follow the same model code: two from 50 people, 5.1 mm of door width per person, and exits at least a third of the diagonal apart in a sprinklered space. When two exits are needed, the plan adds an emergency exit on the side wall. Dubai Civil Defence applies the UAE Fire &amp; Life Safety Code, whose tables can differ, so treat these as a first check. The approval path and the DHA 30 m² pharmacy minimum come from
+      <a href="https://dda.gov.ae/planning-development/construction/permits-nocs/fit-out-permit" target="_blank" rel="noopener">DDA fit-out permit</a>, <a href="https://www.dubizzle.com/blog/property/dubai-fit-out-approvals/" target="_blank" rel="noopener">dubizzle fit-out approvals guide</a> and the <a href="https://dha.gov.ae/uploads/122024/Final%20Checklist-Outpatient%20Pharmacies20241212569.pdf" target="_blank" rel="noopener">DHA outpatient pharmacy checklist</a>.</p>
+    <p>This is a concept plan for early decisions. It does not replace a licensed designer, Dubai Municipality or free-zone approval, or Civil Defence fire and life-safety review.</p>
+  </section>
+</div>
+  </main>
+  <footer class="foot gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <p style="margin:0">Spaceablers is the commercial real estate arm of <a href="https://enabler-s.vercel.app/">Enabler-S</a>. © 2026</p>
+      <nav aria-label="Group"><a href="https://enabler-s.vercel.app/">Enabler-S</a><a href="https://bizablers.vercel.app/">Bizabler-S</a><a href="planner.html">Space planner</a><a href="walkthrough.html">Walkthrough</a></nav>
+    </div>
+  </footer>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/GLTFLoader.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/furnish.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/render2d.js"></script>
+  <script src="js/render3d.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-brief.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

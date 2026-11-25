@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spaceablers | Smart Commercial Real Estate by Enabler-S</title>
+  <meta name="description" content="Spaceablers is the commercial real estate arm of Enabler-S in Dubai: offices, shops, warehouses and workspaces, with AI property matching, Ejari and lease support, fit-out planning and approvals.">
+  <link rel="canonical" href="https://spaceablers.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spaceablers">
+  <meta property="og:title" content="Spaceablers | Smart Commercial Real Estate by Enabler-S">
+  <meta property="og:description" content="Find the commercial space, see it planned and fitted out, and sign with the approvals mapped. Offices, retail, warehouses and workspaces in Dubai.">
+  <meta property="og:url" content="https://spaceablers.vercel.app/">
+  <meta property="og:image" content="https://spaceablers.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16191b">
+  <link rel="icon" href="assets/spaceablers-mark.png" type="image/png">
+  <link rel="preload" href="fonts/files/familjen-grotesk-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/files/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top gut">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#types">Property</a></li>
+          <li><a href="planner.html">Space planner</a></li>
+          <li><a href="walkthrough.html">Walkthrough</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="https://enabler-s.vercel.app/">Enabler-S <span aria-hidden="true">↗</span></a></li>
+          <li><a class="btn btn-metal btn-sm" href="#contact">Talk to an advisor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <!-- Hero: graphite title band; a live floor plan drawn by the planner engine sits on a drawing sheet -->
+    <section class="hero gut">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" style="color:var(--metal)">Smart commercial real estate · Dubai</p>
+          <h1><span class="ln">Find the space.</span> <span class="ln"><em>See it fitted out</em></span> <span class="ln">before you sign.</span></h1>
+          <p class="lede">Spaceablers is the commercial real estate arm of Enabler-S. We lease and sell offices, shops, warehouses and workspaces, and we plan the fit-out, the costs and the approvals before you commit to a lease.</p>
+          <div class="actions">
+            <a class="btn btn-metal" href="planner.html">Plan your space</a>
+            <a class="btn btn-ghost" href="#contact">Talk to an advisor</a>
+          </div>
+          <ul class="proof">
+            <li><b>7 unit types</b><span>planned in seconds, in 2D and 3D</span></li>
+            <li><b>Cost &amp; approvals</b><span>fit-out band, fire exits, permit path</span></li>
+            <li><b>Ejari to handover</b><span>lease, documents and fit-out</span></li>
+          </ul>
+        </div>
+        <figure class="sheet" style="margin:0" aria-label="Sample floor plan drawn by the Spaceablers planner">
+          <div class="sheet-draw dark3d">
+            <div class="plan-host" id="hero3d"></div>
+            <div class="plan-host" id="heroPlan" hidden></div>
+            <div class="sheet-hud" aria-hidden="true"><span class="rec"></span><span id="hudTxt">Building plan</span></div>
+            <div class="sheet-pick" id="heroPick" role="group" aria-label="Sample unit"></div>
+          </div>
+          <figcaption class="titleblock">
+            <div><span>Drawing</span><b id="tbName">Office · 16 staff</b></div>
+            <div><span>Floor</span><b id="tbSize">18 × 12 m · 216 m²</b></div>
+            <div><span>Fit-out, premium</span><b id="tbCost">AED 814K–1.28M</b></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section gut" id="services">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">What we do</p><h2>One team from search <em>to handover.</em></h2></div>
+          <p class="section-lede">Finding the unit is only the start. We stay through the paperwork, the fit-out and the move-in, so the space works on day one.</p>
+        </div>
+        <ol class="svc reveal-list">
+          <li><span class="ref">S-01</span><h3>Sales, leasing &amp; rentals</h3><p>Offices, retail shops, warehouses, industrial units, commercial land, data centres, coworking, flexi-desks and virtual offices.</p></li>
+          <li><span class="ref">S-02</span><h3>Search, matching &amp; valuation</h3><p>Property search and verification, AI matching against your brief, valuation and market insight before you negotiate.</p></li>
+          <li><span class="ref">S-03</span><h3>Ejari &amp; lease documents</h3><p>Ejari registration, lease documentation and support for the full commercial property transaction.</p></li>
+          <li><span class="ref">S-04</span><h3>Workspace planning &amp; fit-out</h3><p>Space planning, interior design, fit-out, office handover and smart office automation.</p></li>
+          <li><span class="ref">S-05</span><h3>End-to-end deal support</h3><p>Listings, deal management, negotiation and closing, with one advisor through every step.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section gut" id="types">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">Property</p><h2>Commercial space <em>of every kind.</em></h2></div>
+          <p class="section-lede">Tell us how you will use the space, how many people it must hold and where your customers are. We shortlist units that fit, not just units that are free.</p>
+        </div>
+        <div class="types">
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M10 40V6h18v34M28 16h8v24M6 40h34"/><path pathLength="1" d="M15 12h3M22 12h1M15 18h3M22 18h1M15 24h3M22 24h1M15 30h3M22 30h1M32 22h1M32 28h1"/></svg><h3>Offices &amp; business centres</h3><p>Fitted and shell-and-core offices, serviced suites and business centre space.</p></article>
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M6 40h32M8 40V20M36 40V20M5 12h34l-2 8H7zM14 40V28h8v12M26 28h6v6h-6z"/></svg><h3>Retail shops &amp; showrooms</h3><p>Mall units, high-street shopfronts, F&amp;B units and showrooms.</p></article>
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M4 40h36M7 40V18L22 8l15 10v22M14 40V26h16v14M14 32h16"/></svg><h3>Warehouses &amp; industrial</h3><p>Warehouses, light industrial units and logistics space with the right loading and power.</p></article>
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="dash" d="M8 34l6-24 24 4-4 22z" stroke-dasharray="3 3"/><path pathLength="1" d="M8 34v4M14 10V6M38 14v-4M34 36v4"/></svg><h3>Commercial land</h3><p>Plots for development or own-use buildings, with zoning and permitted use checked.</p></article>
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M10 6h24v32H10zM10 14h24M10 22h24M10 30h24M14 10h2M14 18h2M14 26h2M14 34h2M6 40h32"/></svg><h3>Data centres</h3><p>Rack space and data centre facilities with the resilience and connectivity you need.</p></article>
+          <article class="type reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path pathLength="1" d="M6 22h32M10 22v14M34 22v14M14 16h16v6H14zM4 30h6M34 30h6"/><circle cx="16" cy="9" r="3"/><circle cx="28" cy="9" r="3"/></svg><h3>Coworking, flexi-desks &amp; virtual offices</h3><p>Desks and small offices on flexible terms, and virtual office addresses for licensing.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gut" id="planner">
+      <div class="wrap feature">
+        <div>
+          <p class="eyebrow">Space planner</p>
+          <h2>Know if a unit works <em>before the viewing.</em></h2>
+          <p class="section-lede">Enter the size of a unit and what you need in it. The planner lays out the rooms and furniture, and shows what the fit-out will cost and what Civil Defence will ask for.</p>
+          <ul class="ticks">
+            <li><span><b>Room plan and furniture</b> drawn to real sizes, in 2D and 3D.</span></li>
+            <li><span><b>Interior spec</b> for each room in one of five styles: floors, walls and furniture.</span></li>
+            <li><span><b>Fit-out cost band</b> in AED from 2026 Dubai market ranges.</span></li>
+            <li><span><b>Fire-exit check</b>: occupant load, exits needed and exit door width.</span></li>
+            <li><span><b>Permit path</b> for Dubai Municipality, DDA or Trakhees, plus DHA and Food Safety where they apply.</span></li>
+          </ul>
+          <ul class="units" aria-label="Unit types"><li>Office</li><li>Retail shop</li><li>Café / restaurant</li><li>Clinic</li><li>Beauty salon</li><li>Gym</li><li>Pharmacy</li></ul>
+          <a class="btn btn-ink" href="planner.html">Open the space planner</a>
+        </div>
+        <figure class="shot reveal">
+          <div class="live-tabs" id="liveTabs" role="group" aria-label="Unit type"></div>
+          <div class="plan-live" id="livePlan"></div>
+          <figcaption id="liveCap">Gym · 22 × 16 m · 35 peak users</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section gut" id="how">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">How it works</p><h2>From brief to keys <em>in five steps.</em></h2></div>
+          <p class="section-lede">You deal with one advisor. We coordinate the landlord, the authorities and the fit-out contractor.</p>
+        </div>
+        <ol class="steps-h reveal-list">
+          <li><h3>Brief</h3><p>Use, headcount, size, budget, preferred areas and move-in date.</p></li>
+          <li><h3>Shortlist</h3><p>Verified units matched to your brief, with valuation and market comparison.</p></li>
+          <li><h3>Plan</h3><p>Layout, interior spec and fit-out cost for each shortlisted unit.</p></li>
+          <li><h3>Lease</h3><p>Negotiation, lease documents and Ejari registration.</p></li>
+          <li><h3>Fit-out &amp; handover</h3><p>Approvals, works, completion certificates and move-in.</p></li>
+        </ol>
+        <p class="permits"><span>Approvals we coordinate</span><b>Landlord NOC</b><b>Dubai Municipality</b><b>DDA</b><b>Trakhees</b><b>Dubai Civil Defence</b><b>DEWA</b><b>Ejari</b><b>DHA</b></p>
+      </div>
+    </section>
+
+    <section class="section contact gut" id="contact">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow">Talk to an advisor</p>
+          <h2>Tell us what the space <em>has to do.</em></h2>
+          <p class="section-lede">Send your brief and an advisor will come back with matching units and a first fit-out estimate.</p>
+          <div class="direct"><span>WhatsApp or call</span><b>+971 54 558 6455</b></div>
+        </div>
+        <form class="lead" id="lead" novalidate>
+          <div class="row">
+            <label for="lName">Your name<input id="lName" name="name" autocomplete="name" required></label>
+            <label for="lCompany">Company<input id="lCompany" name="company" autocomplete="organization"></label>
+          </div>
+          <div class="row">
+            <label for="lNeed">I need to
+              <select id="lNeed" name="need"><option>Lease a space</option><option>Buy a space</option><option>Plan a fit-out</option><option>Lease and fit out</option></select>
+            </label>
+            <label for="lType">Space type
+              <select id="lType" name="type"><option>Office</option><option>Retail shop</option><option>Café / restaurant</option><option>Clinic</option><option>Beauty salon</option><option>Gym</option><option>Pharmacy</option><option>Warehouse / industrial</option><option>Commercial land</option><option>Data centre</option><option>Coworking / virtual office</option></select>
+            </label>
+          </div>
+          <div class="row">
+            <label for="lSize">Size (m²)<input id="lSize" name="size" type="number" min="0" inputmode="numeric" placeholder="e.g. 200"></label>
+            <label for="lArea">Preferred area<input id="lArea" name="area" placeholder="e.g. Business Bay"></label>
+          </div>
+          <label for="lMsg">Anything else<textarea id="lMsg" name="msg" placeholder="Budget, move-in date, number of people"></textarea></label>
+          <p class="err" id="lErr" role="alert"></p>
+          <p class="note" ><a id="lGo" href="https://wa.me/971545586455" target="_blank" rel="noopener" hidden>WhatsApp did not open? Tap here to send your brief.</a></p>
+          <div><button class="btn btn-metal" type="submit">Send on WhatsApp</button></div>
+          <p class="note">This opens WhatsApp with your brief written out. Nothing is stored on this site.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="foot gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <p style="margin:0">Spaceablers is the commercial real estate arm of <a href="https://enabler-s.vercel.app/">Enabler-S</a>. © 2026</p>
+      <nav aria-label="Group"><a href="https://enabler-s.vercel.app/">Enabler-S</a><a href="https://bizablers.vercel.app/">Bizabler-S</a><a href="planner.html">Space planner</a><a href="walkthrough.html">Walkthrough</a></nav>
+    </div>
+  </footer>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/furnish.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/render2d.js"></script>
+  <script src="js/render3d.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

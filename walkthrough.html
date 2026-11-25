@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Office Walkthrough | Spaceablers by Enabler-S</title>
+  <meta name="description" content="Walk around a planned 216 m² Dubai office before it is built: a first-person 3D walkthrough made from the Spaceablers space planner, with the room schedule, finishes and fit-out band.">
+  <link rel="canonical" href="https://spaceablers.vercel.app/walkthrough">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Spaceablers">
+  <meta property="og:title" content="Office Walkthrough | Spaceablers by Enabler-S">
+  <meta property="og:description" content="Walk in off the street and around a planned 16-desk office, in first person: a 3D walkthrough made from the Spaceablers planner.">
+  <meta property="og:url" content="https://spaceablers.vercel.app/walkthrough">
+  <meta property="og:image" content="https://spaceablers.vercel.app/assets/walkthrough/office-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#16191b">
+  <link rel="icon" href="assets/spaceablers-mark.png" type="image/png">
+  <link rel="preload" href="fonts/files/familjen-grotesk-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/files/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/walkthrough.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#types">Property</a></li>
+          <li><a href="planner.html">Space planner</a></li>
+          <li><a href="walkthrough.html" aria-current="page">Walkthrough</a></li>
+          <li><a href="https://enabler-s.vercel.app/">Enabler-S <span aria-hidden="true">↗</span></a></li>
+          <li><a class="btn btn-metal btn-sm" href="index.html#contact">Talk to an advisor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wt-hero gut">
+      <div class="wrap">
+        <div class="wt-intro">
+          <p class="eyebrow" style="color:var(--metal)">Walkthrough · Office · 18 × 12 m</p>
+          <h1><span class="ln">Walk into the office</span> <span class="ln"><em>before it is built.</em></span></h1>
+          <p class="lede">You are the visitor. Walk in off the street, through the glass entrance, past reception and around the 16-desk workspace, at your own pace. It is built from the same plan the Spaceablers planner draws, so it is the layout you would actually get.</p>
+        </div>
+        <figure class="screen">
+          <div class="screen-frame">
+            <div class="walk" id="walk" tabindex="-1" data-plan="assets/walkthrough/office.json">
+              <canvas id="walk-canvas" role="img" aria-label="First-person 3D view of the planned office, starting on the street outside the glass entrance"></canvas>
+              <div class="walk-hud"><span class="rec" aria-hidden="true"></span><span id="walk-room" aria-live="polite">Street · shopfront</span></div>
+              <div class="walk-tools">
+                <button type="button" id="walk-reset">Back to the door</button>
+                <button type="button" id="walk-full">Full screen</button>
+              </div>
+              <div class="walk-start" id="walk-start">
+                <button class="play" id="walk-go" type="button" disabled><span class="ico" aria-hidden="true"></span><span class="lbl">Walk in</span></button>
+                <p class="walk-keys">W A S D or arrow keys to walk, mouse to look, Shift to walk faster. Esc to stop.</p>
+              </div>
+              <div class="walk-stick" id="walk-stick" hidden aria-hidden="true"><span></span></div>
+              <p class="walk-msg" id="walk-msg" role="alert" hidden></p>
+            </div>
+          </div>
+          <figcaption class="titleblock">
+            <div><span>Drawing</span><b>Office · 16 staff · Modern</b></div>
+            <div><span>Floor</span><b>18 × 12 m · 216 m²</b></div>
+            <div><span>Fit-out, premium</span><b>AED 814K–1.28M</b></div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section gut" id="film">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">The film</p><h2>Or sit back <em>and watch the walk-in.</em></h2></div>
+          <p class="section-lede">The same route as a short film: a visitor comes in off the street, through the entrance and down the workspace, with the camera following at eye level.</p>
+        </div>
+        <figure class="shot film reveal">
+          <video controls muted playsinline preload="none" poster="assets/walkthrough/office-poster.jpg" width="1280" height="720" aria-label="Film of a visitor walking from the street through the glass entrance and along the desks of the planned office">
+            <source src="assets/walkthrough/office-walkthrough.mp4" type="video/mp4">
+            <a href="assets/walkthrough/office-walkthrough.mp4">Download the walkthrough film (MP4)</a>
+          </video>
+          <figcaption>WALK-IN FILM · EYE LEVEL · NO SOUND</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section gut" id="route">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">The route</p><h2>What you <em>pass on the way in.</em></h2></div>
+          <p class="section-lede">About sixteen metres from the pavement to the middle of the workspace. You walk it at eye level, 1.6 m, the height a client sees the space from, and can turn off the route wherever you like.</p>
+        </div>
+        <ol class="route reveal-list">
+          <li><span class="t">01</span><h3>Street and shopfront</h3><p>Five full-height glazed bays and the entrance, with the fascia sign above.</p></li>
+          <li><span class="t">02</span><h3>Automatic glass doors</h3><p>A 1.2 m double glass entrance that slides open as you walk up. It is also the first of the exits the fire check counts.</p></li>
+          <li><span class="t">03</span><h3>Reception and waiting</h3><p>Counter, seven lounge chairs and planters, open to the workspace with no wall in between.</p></li>
+          <li><span class="t">04</span><h3>Open workspace</h3><p>Two benches of eight 1400 × 700 desks, each with a monitor and a linear light above.</p></li>
+          <li><span class="t">05</span><h3>Feature wall and back of house</h3><p>Timber-slat feature wall, then doors to the meeting room, manager's office, pantry, WCs and IT store.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section gut" id="views">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">Two views</p><h2>The whole plan, <em>and the view from the door.</em></h2></div>
+          <p class="section-lede">The overview leaves the ceiling off so you can read the layout. The eye-level view is what a client sees standing just inside the entrance.</p>
+        </div>
+        <div class="views">
+          <figure class="shot reveal"><img src="assets/walkthrough/office-overview.jpg" alt="Overview of the planned office with the ceiling removed: two rows of desks, reception on the right and rooms along the back wall" width="1600" height="1000" loading="lazy"><figcaption>OVERVIEW · CEILING OFF · 216 m²</figcaption></figure>
+          <figure class="shot reveal"><img src="assets/walkthrough/office-eye.jpg" alt="Eye-level view from the entrance: reception seating in front, desks with monitors beyond and the timber feature wall at the far end" width="1600" height="1000" loading="lazy"><figcaption>EYE LEVEL · 1.6 m · FROM THE ENTRANCE</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gut" id="schedule">
+      <div class="wrap feature">
+        <div class="reveal">
+          <p class="eyebrow">Room schedule</p>
+          <h2>Eight rooms <em>in 216 m².</em></h2>
+          <p class="section-lede">Areas come straight from the planner. Finishes are the Modern style: the planner's spec for floors, walls and furniture in each kind of room.</p>
+          <ul class="ticks">
+            <li><span><b>Occupant load 28</b>, under the 49 that would need a second exit door.</span></li>
+            <li><span><b>Entrance 1.2 m</b> clear, well above the 0.15 m the load requires.</span></li>
+            <li><span><b>Indicative fit-out</b> AED 814K–1.28M at premium tier, from 2026 Dubai market ranges.</span></li>
+          </ul>
+        </div>
+        <div class="tbl reveal">
+          <table>
+            <thead><tr><th scope="col">Ref</th><th scope="col">Room</th><th scope="col" class="n">m²</th></tr></thead>
+            <tbody>
+              <tr><td>R-01</td><td>Open workspace</td><td class="n">140.4</td></tr>
+              <tr><td>R-02</td><td>Reception &amp; waiting</td><td class="n">21.6</td></tr>
+              <tr><td>R-03</td><td>Meeting room</td><td class="n">16.3</td></tr>
+              <tr><td>R-04</td><td>Manager office</td><td class="n">12.8</td></tr>
+              <tr><td>R-05</td><td>Pantry</td><td class="n">9.3</td></tr>
+              <tr><td>R-06</td><td>Store / IT</td><td class="n">5.5</td></tr>
+              <tr><td>R-07</td><td>WC 1</td><td class="n">5.1</td></tr>
+              <tr><td>R-08</td><td>WC 2</td><td class="n">5.1</td></tr>
+            </tbody>
+            <tfoot><tr><td></td><td>Total</td><td class="n">216.1</td></tr></tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gut" id="how">
+      <div class="wrap">
+        <div class="head reveal">
+          <div><p class="eyebrow">How it is made</p><h2>From a brief <em>to a walk-in in one pass.</em></h2></div>
+          <p class="section-lede">Nothing is modelled by hand. Change the brief and the plan, the 3D build and the walkthrough all follow.</p>
+        </div>
+        <ol class="steps-h reveal-list">
+          <li><h3>Brief</h3><p>Unit size, use and headcount: 18 × 12 m, office, 16 staff.</p></li>
+          <li><h3>Plan</h3><p>The planner zones the rooms, places the furniture and runs the fire-exit check.</p></li>
+          <li><h3>3D build</h3><p>Blender builds walls, glazing, finishes, furniture and lighting from that plan.</p></li>
+          <li><h3>Walk-in</h3><p>You walk the plan in first person, at eye level, from the street to the desks and into every room.</p></li>
+          <li><h3>Review</h3><p>Walk it with your advisor before the viewing, and change what does not work.</p></li>
+        </ol>
+        <p class="note">Concept visualisation. Furniture is shown as simple forms at real sizes; the final design, finishes and costs are set with your fit-out team.</p>
+      </div>
+    </section>
+
+    <section class="section contact gut">
+      <div class="wrap cta">
+        <div>
+          <p class="eyebrow">Your unit</p>
+          <h2>Want to walk into <em>your</em> space?</h2>
+          <p class="section-lede">Plan your unit in the planner, then ask an advisor for a walkthrough of it.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-metal" href="planner.html">Plan your space</a>
+          <a class="btn btn-ghost" href="index.html#contact">Talk to an advisor</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <p style="margin:0">Spaceablers is the commercial real estate arm of <a href="https://enabler-s.vercel.app/">Enabler-S</a>. © 2026</p>
+      <nav aria-label="Group"><a href="https://enabler-s.vercel.app/">Enabler-S</a><a href="https://bizablers.vercel.app/">Bizabler-S</a><a href="planner.html">Space planner</a><a href="walkthrough.html">Walkthrough</a></nav>
+    </div>
+  </footer>
+  <script src="js/walkthrough.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/walk3d.js"></script>
+</body>
+</html>
