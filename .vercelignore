@@ -4,3 +4,4 @@ scripts/
 blender/
 node_modules/
 .env*
+tests/

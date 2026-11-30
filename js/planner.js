@@ -117,9 +117,10 @@
     for (var l = 0; l < 2; l++) {
       var L = lists[l];
       for (var i = L.length - 1; i >= 0; i--) if (L[i].opt) {
-        var name = L[i].name, k = 1;
+        var k = 1;
         while (L[i + k] && L[i + k].ensuite) k++;
-        L.splice(i, k); return name;
+        // name the room and any ensuite dropped with it, e.g. "Maid's room and Maid's WC"
+        return L.splice(i, k).map(function (r) { return r.name; }).join(' and ');
       }
     }
     return null;
@@ -210,6 +211,8 @@
   // ---- 4. Plan: try the full program, drop optional rooms while it does not fit
   function plan(inp) {
     var T = DATA.TYPES[inp.type];
+    if (!T) return { error: 'Choose a space type.' };
+    if (!T.rate[inp.tier]) return { error: 'Choose a finish tier: standard, premium or luxury.' };
     var W = +inp.w, D = +inp.d, n = Math.round(+inp.cap), warn = [];
     if (!(W >= 6 && W <= 60 && D >= 6 && D <= 40)) return { error: 'Width must be 6–60 m and depth 6–40 m.' };
     if (!(n >= T.capMin && n <= T.capMax)) return { error: T.cap + ' must be between ' + T.capMin + ' and ' + T.capMax + '.' };
@@ -318,16 +321,15 @@
     if (inp.type === 'office') fit.got = count(m, 'desk');
     if (inp.type === 'cafe') fit.got = count(m, 'chair');
     if (inp.type === 'retail') { var fr = rooms.filter(function (r) { return r.kind === 'fitting'; })[0]; fit.got = fr ? count(fr, 'booth') : 0; }
+    if (inp.type === 'salon') fit.got = count(m, 'station');
+    if (inp.type === 'pharmacy') { var dr = rooms.filter(function (r) { return r.kind === 'dispense'; })[0]; fit.got = dr ? count(dr, 'station') : 0; }
+    if (inp.type === 'gym') fit.got = Math.min(n, Math.floor(m.area / 4.6));
+    // checked only after every type has counted what it placed
     if (fit.got < fit.want) warn.push(['high', 'Only ' + fit.got + ' of ' + fit.want + ' ' + T.cap.toLowerCase() + ' fit with standard clearances. Add area or lower the number.']);
     if (inp.type === 'office') {
       var per = A / n;
       if (per < 8) warn.push(['mid', per.toFixed(1) + ' m² per person. Common planning range is 8–12 m² gross per person, so this will feel tight.']);
       else if (per > 15) warn.push(['low', per.toFixed(1) + ' m² per person. That is generous; room for growth or more meeting space.']);
-    }
-    if (inp.type === 'salon') fit.got = count(m, 'station');
-    if (inp.type === 'pharmacy') { var dr = rooms.filter(function (r) { return r.kind === 'dispense'; })[0]; fit.got = dr ? count(dr, 'station') : 0; }
-    if (inp.type === 'gym') {
-      fit.got = Math.min(n, Math.floor(m.area / 4.6));
     }
     if (inp.type === 'pharmacy' && A < 30) warn.push(['high', 'DHA asks for at least 30 m² for a community pharmacy. This floor is ' + A.toFixed(0) + ' m².']);
     if (life) {
