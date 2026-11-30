@@ -1,0 +1,90 @@
+/* Floor plan reader. Builds on planner.css (.tool); every rule here is scoped to .st. */
+.st .app { grid-template-columns: 320px minmax(0, 1fr) }
+@media (max-width: 900px) { .st .app { grid-template-columns: minmax(0, 1fr) } }
+.st .side { display: grid; gap: 18px }
+.st .step { display: grid; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.st .step:last-child { border-bottom: 0; padding-bottom: 0 }
+.st .step h2 { margin: 0 }
+.st .hint { color: var(--ink2); font-size: 12px; margin: 0 }
+.st .row { display: flex; gap: 8px; flex-wrap: wrap }
+.st .btn-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); justify-self: start }
+.st .btn:disabled { opacity: .5; cursor: not-allowed }
+.st .btn.busy { cursor: progress }
+
+/* file picker */
+.st .drop { position: relative; display: block; border: 1px dashed var(--line); border-radius: 6px; padding: 18px 14px; text-align: center; cursor: pointer; background: var(--bg) }
+.st .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100% }
+.st .drop span { display: grid; gap: 4px; pointer-events: none }
+.st .drop small { color: var(--ink2); font-size: 12px; font-weight: 400 }
+.st .drop.over, .st .drop:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 2px }
+
+.st .scale { margin: 0; font: 600 15px/1.3 var(--f-display) }
+.st .scale small { display: block; font: 400 12px var(--f-body); color: var(--ink2) }
+.st .cal { display: grid; gap: 8px; padding: 10px; background: var(--bg); border-radius: 4px; border-left: 3px solid var(--accent) }
+
+/* selected item panel */
+.st #selBody { display: grid; gap: 10px; font-size: 14px }
+.st #selBody .kv { display: flex; justify-content: space-between; gap: 8px; color: var(--ink2); font-size: 13px }
+.st #selBody .kv b { color: var(--ink); font-family: var(--f-mono); font-weight: 500 }
+.st #selBody .del { color: var(--bad); border-color: var(--bad); justify-self: start }
+
+/* toolbar */
+.st .bar .seg { flex-wrap: wrap }
+.st .op { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); font-weight: 500 }
+.st .op input { width: 90px; padding: 0 }
+.st .tools button:disabled { opacity: .45; cursor: default }
+
+/* editor stage */
+.st .stage.edit { position: relative; height: min(72vh, 760px); min-height: 360px; background: var(--canvas); touch-action: none; outline: none; user-select: none; -webkit-user-select: none }
+.st .stage.edit:focus-visible { box-shadow: inset 0 0 0 2px var(--accent) }
+.st .stage.edit svg { display: block; width: 100%; height: 100% }
+.st .empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--ink2); font-size: 14px }
+.st .keys { margin-top: 8px }
+.st .stage.edit[data-tool="select"] { cursor: default }
+.st .stage.edit[data-tool="wall"], .st .stage.edit[data-tool="measure"], .st .stage.edit[data-tool="column"] { cursor: crosshair }
+.st .stage.edit[data-tool="door"], .st .stage.edit[data-tool="window"], .st .stage.edit[data-tool="opening"], .st .stage.edit[data-tool="room"] { cursor: copy }
+.st .stage.edit.panning { cursor: grabbing }
+
+/* drawing: sizes are set from JS in image pixels, so only colours live here */
+.st .s-room { fill: var(--accent); fill-opacity: .10; stroke: none }
+.st .s-room.sel { fill-opacity: .22 }
+.st .s-wall { stroke: var(--wall); stroke-linecap: square; opacity: .9 }
+.st .s-wall.ext { opacity: 1 }
+.st .s-wall.sel { stroke: var(--accent); opacity: 1 }
+.st .s-hit { stroke: transparent; stroke-linecap: round; pointer-events: stroke }
+.st .s-gap { stroke: var(--canvas); stroke-linecap: butt }
+.st .s-door { fill: none; stroke: var(--ok); }
+.st .s-win { fill: none; stroke: #3b7fb6 }
+.st .s-open { fill: none; stroke: var(--warn); stroke-dasharray: 4 3 }
+.st .s-op.sel .s-door, .st .s-op.sel .s-win, .st .s-op.sel .s-open { stroke: var(--accent) }
+.st .s-col { fill: var(--wall) } .st .s-col.sel { fill: var(--accent) }
+.st .s-node { fill: var(--paper); stroke: var(--accent) }
+.st .s-node.loose { fill: var(--bad); stroke: var(--paper) }
+.st .s-label { font-family: var(--f-body); fill: var(--ink); text-anchor: middle; cursor: pointer }
+.st .s-tile { fill: var(--paper); fill-opacity: .94; stroke: var(--line); cursor: pointer }
+.st .s-label .a { fill: var(--ink2); font-family: var(--f-mono) }
+.st .s-label.sel { fill: var(--accent) }
+.st .s-dim { stroke: #8a5ab0; } .st .s-dimt { fill: #8a5ab0; font-family: var(--f-mono); paint-order: stroke; stroke: var(--canvas); text-anchor: middle }
+.st .s-ghost { stroke: var(--accent); stroke-dasharray: 6 4; fill: none }
+.st .s-snap { fill: none; stroke: var(--accent) }
+.st .s-meas { stroke: #8a5ab0; } .st .s-meast { fill: #8a5ab0; font-family: var(--f-mono); paint-order: stroke; stroke: var(--canvas); text-anchor: middle }
+
+.st #three { aspect-ratio: 16 / 10; width: 100% } .st #three canvas { display: block; width: 100%; height: 100% }
+.st table.rooms { min-width: 0 }
+.st .sheets { margin-top: 0 }
+
+/* 3D: walk and tour controls over the canvas */
+.st #three { position: relative; background: #1d2225 }
+.st .w3-host:fullscreen { aspect-ratio: auto; width: 100vw; height: 100vh }
+.st .w3-hud { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; gap: 6px; padding: 10px; color: #ece8e0 }
+.st .w3-bar { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto }
+.st .w3-hud button { font: 600 13px var(--f-body); color: #15181a; background: #ece8e0; border: 0; border-radius: 4px; padding: 7px 11px; cursor: pointer }
+.st .w3-hud button:disabled { opacity: .45; cursor: not-allowed }
+.st .w3-hud button[data-m="full"] { margin-left: auto; padding: 7px 10px }
+.st .w3-room { align-self: center; margin: auto 0 0; padding: 6px 12px; border-radius: 999px; background: rgba(22, 25, 27, .72); font: 600 14px var(--f-display) }
+.st .w3-help { margin: 0; align-self: center; font-size: 12px; padding: 4px 10px; border-radius: 4px; background: rgba(22, 25, 27, .6); text-align: center }
+.st .w3-pad { position: absolute; right: 12px; bottom: 44px; display: grid; gap: 8px; pointer-events: auto }
+.st .w3-pad button { width: 52px; height: 52px; font-size: 20px; border-radius: 50%; touch-action: none }
+.st .w3-on canvas { cursor: grab }
+.st .w3-on canvas:active { cursor: grabbing }
+.st .w3-map { position: absolute; top: 52px; right: 10px; border-radius: 6px; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); pointer-events: none }

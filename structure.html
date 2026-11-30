@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Floor Plan Reader | Spaceablers by Enabler-S</title>
+  <meta name="description" content="Upload a floor plan (PDF or image). AI reads the walls, doors, windows, columns and rooms; you check and correct them, then get a measured plan and a 3D shell.">
+  <link rel="canonical" href="https://spaceablers.vercel.app/structure">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#16191b">
+  <link rel="icon" href="assets/spaceablers-mark.png" type="image/png">
+  <link rel="preload" href="fonts/files/familjen-grotesk-0.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/files/ibm-plex-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/planner.css">
+  <link rel="stylesheet" href="css/structure.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <nav aria-label="Main">
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+        <ul id="menu">
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="planner.html">Space planner</a></li>
+          <li><a href="structure.html" aria-current="page">Floor plan reader</a></li>
+          <li><a href="walkthrough.html">Walkthrough</a></li>
+          <li><a class="btn btn-metal btn-sm" href="index.html#contact">Talk to an advisor</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="tool st gut" id="main">
+<div class="wrap">
+  <header>
+    <h1>Floor plan reader</h1>
+    <p class="tag">Upload a floor plan. AI reads the walls, doors, windows, columns and room names; you check them against the drawing and fix anything it got wrong. The result is a measured plan with room areas and a 3D shell.</p>
+  </header>
+
+  <div class="app">
+    <aside class="panel side">
+      <section class="step">
+        <h2>1 · Floor plan</h2>
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="application/pdf,image/png,image/jpeg,image/webp">
+          <span><b>Choose a PDF or image</b><small>or drop it here · one floor per page</small></span>
+        </label>
+        <label id="pageWrap" hidden>PDF page<select id="page"></select></label>
+        <p class="hint" id="fileInfo"></p>
+      </section>
+
+      <section class="step">
+        <h2>2 · Read it</h2>
+        <button type="button" class="btn btn-ink btn-sm" id="read" disabled>Read with AI</button>
+        <label id="codeWrap" hidden>Access code<input id="code" type="password" autocomplete="off"></label>
+        <div id="readOut" class="ai-out" role="status" aria-live="polite" hidden></div>
+        <p class="hint">Or draw the walls yourself with the Wall tool. Your plan is sent to the AI only when you press Read; nothing is stored.</p>
+      </section>
+
+      <section class="step">
+        <h2>3 · Scale</h2>
+        <p class="scale" id="scaleTxt">No scale yet.</p>
+        <p class="hint">Check it: pick <b>Measure</b>, click both ends of a wall whose length you know, and type the length.</p>
+        <form id="calForm" class="cal" hidden>
+          <label>Real length of the line you measured (m)<input id="calLen" type="number" min="0.1" max="500" step="0.01" inputmode="decimal" required></label>
+          <div class="row"><button type="submit" class="btn btn-ink btn-sm">Set scale</button><button type="button" id="calCancel">Cancel</button></div>
+        </form>
+        <label>Total area printed on the plan (m², optional)<input id="stated" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 142.5"></label>
+      </section>
+
+      <section class="step" id="selBox" hidden>
+        <h2>Selected</h2>
+        <div id="selBody"></div>
+      </section>
+
+      <section class="step">
+        <h2>Checks</h2>
+        <ul class="checks" id="checks"><li class="low">Load a floor plan to start.</li></ul>
+      </section>
+    </aside>
+
+    <div class="panel">
+      <div class="bar">
+        <div class="seg" role="toolbar" aria-label="Tools" id="toolbar">
+          <button type="button" data-tool="select" aria-pressed="true" title="Select and drag (V)">Select</button>
+          <button type="button" data-tool="wall" aria-pressed="false" title="Draw walls; Esc ends a run (W)">Wall</button>
+          <button type="button" data-tool="door" aria-pressed="false" title="Click a wall (D)">Door</button>
+          <button type="button" data-tool="window" aria-pressed="false" title="Click a wall (N)">Window</button>
+          <button type="button" data-tool="opening" aria-pressed="false" title="Click a wall (O)">Opening</button>
+          <button type="button" data-tool="column" aria-pressed="false" title="Click to place (C)">Column</button>
+          <button type="button" data-tool="room" aria-pressed="false" title="Click inside a room to name it (R)">Name room</button>
+          <button type="button" data-tool="measure" aria-pressed="false" title="Click two points to set the scale (M)">Measure</button>
+        </div>
+        <div class="tools">
+          <button type="button" id="undo" title="Undo (Ctrl+Z)" disabled>Undo</button>
+          <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)" disabled>Redo</button>
+          <button type="button" id="fit" title="Fit the drawing">Fit</button>
+          <label class="op">Drawing<input type="range" id="opacity" min="0" max="100" value="55" aria-label="Floor plan image opacity"></label>
+        </div>
+      </div>
+      <div class="stage edit" id="stage" tabindex="0" aria-label="Floor plan editor">
+        <p class="empty" id="emptyMsg">Your floor plan appears here.</p>
+      </div>
+      <p class="hint keys">Scroll to zoom · drag with Space held (or the middle button) to pan · Delete removes the selection · Shift turns off snapping</p>
+    </div>
+  </div>
+
+  <div class="sheets">
+    <section class="panel">
+      <div class="bar"><h2 style="margin:0">Rooms</h2><span class="hint" id="totals"></span></div>
+      <div class="tablewrap"><table class="rooms"><thead><tr><th>Room</th><th class="num">Area (m²)</th><th class="num">Area (sq ft)</th></tr></thead><tbody id="roomRows"><tr><td colspan="3" class="hint">No closed rooms yet.</td></tr></tbody></table></div>
+      <p class="hint">Areas are measured to wall centrelines, so they are slightly larger than the carpet area inside the walls.</p>
+    </section>
+    <section class="panel">
+      <div class="bar"><h2 style="margin:0">3D shell</h2><button type="button" id="show3d" disabled>Build 3D</button></div>
+      <div class="stage" id="three" hidden></div>
+      <h3 style="margin-top:14px">Download</h3>
+      <div class="tools">
+        <button type="button" id="dlJson" disabled>Structure (JSON, metres)</button>
+        <button type="button" id="dlSvg" disabled>Plan drawing (SVG)</button>
+      </div>
+      <p class="hint">After Build 3D, use <b>Walk inside</b> to explore at eye level or <b>Guided tour</b> to be walked through every room from the entrance. Walls 3.0 m high, doors 2.1 m, window sills 0.9 m. Downloads need a scale.</p>
+    </section>
+  </div>
+
+  <section class="panel fine">
+    <h2>How it works</h2>
+    <p>The plan is turned into an image of at most 2,576 pixels on its longest side and sent to Claude (Anthropic), which returns each wall as a centreline, the doors, windows and openings on them, structural columns, the room names and the dimensions printed on the drawing. In your browser, walls within 4° of square are straightened, walls nearly on one line are lined up, wall ends that stop short of another wall are joined to it, and walls are split where they meet. Rooms are the closed spaces between walls. Doors are shown as marked gaps in the wall; which way they swing is not read. The scale comes from the printed dimensions that agree with each other; Measure overrides it.</p>
+    <p>AI reading of drawings is not exact, especially from photos, scans and busy plans. Treat every reading as a draft: compare it with the drawing (use the opacity slider), fix it, and check the scale before using any measurement. This is a concept tool; it does not replace a measured survey.</p>
+  </section>
+</div>
+  </main>
+  <footer class="foot gut">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Spaceablers home"><img src="assets/spaceablers-mark.png" alt="" width="256" height="256"><span>Space<b>ablers</b></span></a>
+      <p style="margin:0">Spaceablers is the commercial real estate arm of <a href="https://enabler-s.vercel.app/">Enabler-S</a>. © 2026</p>
+      <nav aria-label="Group"><a href="https://enabler-s.vercel.app/">Enabler-S</a><a href="planner.html">Space planner</a><a href="walkthrough.html">Walkthrough</a></nav>
+    </div>
+  </footer>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/structure-model.js"></script>
+  <script src="js/structure-editor.js"></script>
+  <script src="js/structure-walk.js"></script>
+  <script src="js/structure-minimap.js"></script>
+  <script src="js/structure-3d.js"></script>
+  <script src="js/structure-app.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

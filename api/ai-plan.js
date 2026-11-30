@@ -1,7 +1,7 @@
 // Spaceablers — AI brief: turns a plain-language request into the planner's brief.
 // Claude only reads the request; the existing planner engine (js/planner.js) draws
 // the layout, so walls, room sizes and fire checks stay deterministic.
-import Anthropic from '@anthropic-ai/sdk';
+import { askJSON, failure, limiter, clientIP, json } from './_lib/claude.js';
 
 const MAX_PROMPT = 800;
 const TYPES = ['office', 'retail', 'cafe', 'clinic', 'salon', 'gym', 'pharmacy', 'apartment', 'villa'];
@@ -47,15 +47,7 @@ Permit authority: dm = Dubai Municipality, mainland (default); dda = Dubai Devel
 
 Keep every value inside its range. List in assumptions anything you guessed, converted or capped, and anything the client asked for that this engine cannot place yet (for example a named extra room). The request may be in English or Arabic; write summary and assumptions in the request's language.`;
 
-// Best-effort limit per warm instance; use Vercel Firewall rate limiting for real traffic.
-const hits = new Map();
-function limited(ip) {
-  const now = Date.now(), recent = (hits.get(ip) || []).filter((t) => now - t < 60_000);
-  recent.push(now); hits.set(ip, recent);
-  return recent.length > 8;
-}
-
-const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+const limited = limiter(8, 60_000);
 
 function valid(b) {
   return b && TYPES.includes(b.type) && STYLES.includes(b.style) && TIERS.includes(b.tier) && AUTHS.includes(b.auth) &&
@@ -63,38 +55,19 @@ function valid(b) {
 }
 
 export async function POST(request) {
-  const ip = (request.headers.get('x-forwarded-for') || 'local').split(',')[0].trim();
-  if (limited(ip)) return json({ error: 'Too many requests. Wait a minute and try again.' }, 429);
+  if (limited(clientIP(request))) return json({ error: 'Too many requests. Wait a minute and try again.' }, 429);
 
   let prompt;
   try { prompt = String((await request.json()).prompt || '').trim(); } catch { return json({ error: 'Send JSON with a "prompt" field.' }, 400); }
   if (!prompt) return json({ error: 'Describe the space you want to plan.' }, 400);
   if (prompt.length > MAX_PROMPT) return json({ error: `Keep the description under ${MAX_PROMPT} characters.` }, 400);
-  if (!process.env.ANTHROPIC_API_KEY) return json({ error: 'AI planning is not set up yet: the server has no ANTHROPIC_API_KEY.' }, 503);
 
-  const client = new Anthropic();
   try {
-    const res = await client.beta.messages.create({
-      model: 'claude-opus-5-5',
-      max_tokens: 2000,
-      betas: ['server-side-fallback-2026-07-01'],
-      fallbacks: 'default',
-      system: SYSTEM,
-      output_config: { effort: 'low', format: { type: 'json_schema', schema: SCHEMA } },
-      messages: [{ role: 'user', content: prompt }]
-    });
-    if (res.stop_reason === 'refusal') return json({ error: 'The AI could not plan this request. Try describing the space differently.' }, 422);
-    if (res.stop_reason === 'max_tokens') return json({ error: 'The AI reply was cut off. Try a shorter description.' }, 502);
-    const text = res.content.find((b) => b.type === 'text');
-    const brief = text ? JSON.parse(text.text) : null;
+    const brief = await askJSON({ system: SYSTEM, content: prompt, schema: SCHEMA, effort: 'low', maxTokens: 2000 });
     if (!valid(brief)) return json({ error: 'The AI returned an incomplete brief. Try again.' }, 502);
     return json({ brief });
   } catch (err) {
-    if (err instanceof Anthropic.AuthenticationError) return json({ error: 'The server API key was rejected.' }, 503);
-    if (err instanceof Anthropic.RateLimitError) return json({ error: 'The AI is busy. Try again in a moment.' }, 429);
-    if (err instanceof Anthropic.APIError) { console.error('Claude API error', err.status, err.message); return json({ error: 'The AI service returned an error.' }, 502); }
-    if (err instanceof SyntaxError) return json({ error: 'The AI returned an unreadable brief. Try again.' }, 502);
-    console.error(err);
-    return json({ error: 'Something went wrong while planning.' }, 500);
+    const f = failure(err);
+    return json({ error: f.error }, f.status);
   }
 }

@@ -1,0 +1,38 @@
+{
+ "seed": 7630,
+ "width_m": 12,
+ "depth_m": 11,
+ "total_m2": 132,
+ "rooms": [
+  {
+   "name": "OPEN OFFICE",
+   "area_m2": 26.25
+  },
+  {
+   "name": "BOARD ROOM",
+   "area_m2": 22.5
+  },
+  {
+   "name": "WC",
+   "area_m2": 20.0
+  },
+  {
+   "name": "MEETING",
+   "area_m2": 18.0
+  },
+  {
+   "name": "PRAYER",
+   "area_m2": 18.0
+  },
+  {
+   "name": "ACCOUNTS",
+   "area_m2": 15.0
+  },
+  {
+   "name": "RECEPTION",
+   "area_m2": 12.25
+  }
+ ],
+ "doors": 7,
+ "windows": 2
+}

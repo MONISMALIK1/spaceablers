@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "functions": { "api/read-plan.js": { "maxDuration": 300 } },
   "headers": [
     {
       "source": "/(.*)",

@@ -1,5 +1,5 @@
-// Local preview: serves the static site and runs api/ai-plan.js the way Vercel does.
-// Usage: put ANTHROPIC_API_KEY=... in .env.local (never deployed), then `npm run dev`.
+// Local preview: serves the static site and runs the api/*.js routes the way Vercel does.
+// Usage: put ANTHROPIC_API_KEY=... or OPENROUTER_API_KEY=... in .env.local (never deployed), then `npm run dev`.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,16 +16,22 @@ try {
   }
 } catch { /* no .env.local */ }
 
-const { POST } = await import('../api/ai-plan.js');
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.txt': 'text/plain', '.xml': 'application/xml' };
+// routes: file name -> handler module, loaded on first use; body limits match what each route accepts
+const ROUTES = { 'ai-plan': 16_384, 'read-plan': 8_000_000 };
+const handlers = {};
+// same security headers as production (vercel.json), so CSP problems show up locally
+const SITE_HEADERS = Object.fromEntries((JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')).headers.find((h) => h.source === '/(.*)')?.headers || []).map((h) => [h.key, h.value.replace(/;\s*upgrade-insecure-requests/, '')]));  // plain http locally
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.txt': 'text/plain', '.xml': 'application/xml' };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
-  if (url.pathname === '/api/ai-plan') {
+  const route = url.pathname.match(/^\/api\/([a-z-]+)$/);
+  if (route && ROUTES[route[1]]) {
     if (req.method !== 'POST') { res.writeHead(405).end(); return; }
     const chunks = []; let size = 0;
-    for await (const c of req) { size += c.length; if (size > 16_384) { res.writeHead(413).end(); return; } chunks.push(c); }
-    const out = await POST(new Request(url, { method: 'POST', headers: req.headers, body: Buffer.concat(chunks) }));
+    for await (const c of req) { size += c.length; if (size > ROUTES[route[1]]) { res.writeHead(413).end(); return; } chunks.push(c); }
+    handlers[route[1]] ||= (await import(`../api/${route[1]}.js`)).POST;
+    const out = await handlers[route[1]](new Request(url, { method: 'POST', headers: req.headers, body: Buffer.concat(chunks) }));
     res.writeHead(out.status, Object.fromEntries(out.headers)).end(await out.text());
     return;
   }
@@ -40,9 +46,12 @@ http.createServer(async (req, res) => {
   if (!path.extname(file) && fs.existsSync(file + '.html')) file += '.html'; // cleanUrls, like vercel.json
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404).end('Not found'); return; }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' }).end(data);
+    res.writeHead(200, { ...SITE_HEADERS, 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' }).end(data);
   });
-}).listen(PORT, '127.0.0.1', () => {
+}).listen(PORT, '127.0.0.1', async () => {
   console.log(`Spaceablers dev server: http://127.0.0.1:${PORT}/planner`);
-  console.log(process.env.ANTHROPIC_API_KEY ? 'AI planning: on' : 'AI planning: off (add ANTHROPIC_API_KEY to .env.local)');
+  const { aiModel } = await import('../api/_lib/claude.js');
+  const ai = aiModel() ? 'on, model ' + aiModel() : 'off (add ANTHROPIC_API_KEY or OPENROUTER_API_KEY to .env.local)';
+  console.log(`Floor plan reader: http://127.0.0.1:${PORT}/structure`);
+  console.log('AI: ' + ai);
 });
