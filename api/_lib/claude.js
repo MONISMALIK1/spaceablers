@@ -2,7 +2,8 @@
 // Three ways in, chosen by the server's environment:
 //   ANTHROPIC_API_KEY  -> Claude directly, with structured JSON output and refusal fallbacks
 //   OPENROUTER_API_KEY -> Claude through OpenRouter's Anthropic-compatible endpoint (default model)
-//   OPENROUTER_API_KEY + AI_MODEL=<non-Claude OpenRouter model, e.g. nvidia/nemotron-3.5-super-vl:free>
+//   OPENROUTER_API_KEY + AI_MODEL=<non-Claude OpenRouter model, e.g. particle-ai/particle-1:free>
+//                      (several comma-separated models are tried in turn while one is busy)
 //                      -> OpenRouter's chat endpoint, for free or other vision models
 // Either way the caller gets parsed JSON and must still validate every field.
 import Anthropic from '@anthropic-ai/sdk';
@@ -84,9 +85,19 @@ async function askChat({ system, content, schema, maxTokens }) {
     headers: { Authorization: 'Bearer ' + key('OPENROUTER_API_KEY'), 'Content-Type': 'application/json', 'X-Title': 'Spaceablers' },
     body: JSON.stringify(b)
   });
-  let res = await send(body);
-  if (res.status === 400) { const { response_format, ...plain } = body; res = await send(plain); }
-  const out = await res.json().catch(() => null);
+  // Free models share capacity and often answer 429 "busy" for a few seconds. Retry, rotating
+  // through AI_MODEL when it lists several models separated by commas.
+  const models = key('AI_MODEL').split(',').map((s) => s.trim()).filter(Boolean);
+  let res, out;
+  for (let i = 0; i < 8; i++) {
+    const model = models[i % models.length];
+    res = await send({ ...body, model });
+    if (res.status === 400) { const { response_format, ...plain } = body; res = await send({ ...plain, model }); }
+    out = await res.json().catch(() => null);
+    if (res.status !== 429 && out?.error?.code !== 429) break;
+    console.warn('OpenRouter busy:', model, '- attempt', i + 1);
+    if (i < 7) await new Promise((r) => setTimeout(r, Math.min(2000 * (i + 1), 8000)));
+  }
   if (!res.ok || !out || out.error) {
     const st = res.ok ? out?.error?.code || 502 : res.status;
     console.error('OpenRouter error', st, JSON.stringify(out?.error || out).slice(0, 500));

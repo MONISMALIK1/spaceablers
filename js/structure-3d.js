@@ -5,7 +5,7 @@
 // Input is STRUCT.toMetres() output. Plan x -> world x, plan y -> world z, height -> y.
 (function (g) {
   'use strict';
-  var H = 3.0, DOOR = 2.1, SILL = 0.9, HEAD = 2.1, EYE = 1.6, R = 0.22, SPEED = 1.4, TOUR_SPEED = 1.1, LOOK_TIME = 7;
+  var H = 3.0, DOOR = 2.1, EYE = 1.6, R = 0.22, SPEED = 1.4, TOUR_SPEED = 1.1, LOOK_TIME = 7;
   var calm = g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touchy = g.matchMedia && g.matchMedia('(pointer: coarse)').matches;
 
@@ -26,7 +26,8 @@
       col: new THREE.MeshLambertMaterial({ color: 0x9a968f }), floor: new THREE.MeshLambertMaterial({ color: 0xc9b89a, side: THREE.DoubleSide }),
       // lights shine down, so the ceiling would render dark; it carries its own soft glow instead
       ceil: new THREE.MeshLambertMaterial({ color: 0xf6f5f1, emissive: 0x9c9993, side: THREE.DoubleSide }),
-      glass: new THREE.MeshLambertMaterial({ color: 0x9fc3d8, transparent: true, opacity: 0.35 })
+      // depthWrite off so rooms behind the glass still draw through it
+      glass: new THREE.MeshLambertMaterial({ color: 0x9fc3d8, transparent: true, opacity: 0.3, depthWrite: false, side: THREE.DoubleSide })
     };
     var st = { theta: 0.7, phi: 0.95, r: 30, cx: 0, cz: 0 }, queued = false, mode = 'model', nav = null, data = null;
     var me = { x: 0, z: 0, yaw: 0, pitch: 0 }, keys = {}, hold = 0, raf = 0, last = 0, trip = null;
@@ -79,9 +80,9 @@
         ops.forEach(function (o) {
           var p0 = at(s0), p1 = at(o.a), q1 = at(o.b);
           if (o.a > s0) piece(p0[0], p0[1], p1[0], p1[1], t, 0, H, m);
-          var top = o.kind === 'door' ? DOOR : o.kind === 'window' ? HEAD : 2.4;
-          piece(p1[0], p1[1], q1[0], q1[1], t, top, H, m);
-          if (o.kind === 'window') { piece(p1[0], p1[1], q1[0], q1[1], t, 0, SILL, m); piece(p1[0], p1[1], q1[0], q1[1], 0.02, SILL, HEAD, mat.glass); }
+          // windows: the wall there is replaced by one floor-to-ceiling glass pane
+          if (o.kind === 'window') piece(p1[0], p1[1], q1[0], q1[1], 0.02, 0, H, mat.glass);
+          else piece(p1[0], p1[1], q1[0], q1[1], t, o.kind === 'door' ? DOOR : 2.4, H, m);
           s0 = Math.max(s0, o.b);
         });
         var e0 = at(s0); if (L - s0 > 0.01) piece(e0[0], e0[1], bx, by, t, 0, H, m);
