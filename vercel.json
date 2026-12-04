@@ -2,6 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "functions": { "api/read-plan.js": { "maxDuration": 300 } },
+  "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "structure.spaceablers.com" }], "destination": "/structure.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
